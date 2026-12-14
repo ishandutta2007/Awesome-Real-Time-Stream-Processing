@@ -34,7 +34,7 @@ The **Real-Time Stream Processing** market is estimated at **$25-30B (2025)** sp
 
 ## 🌟 Open-Source GitHub Projects
 
-| Project | ⭐ Stars | License | Description |
+| Project | ⭐ GitHub_Stars | License | Description |
 |---------|---------|---------|-------------|
 | **[Apache Flink](https://github.com/apache/flink)** | [![GitHub Repo stars](https://img.shields.io/github/stars/apache/flink?style=social)](https://github.com/apache/flink/stargazers) | Apache-2.0 | Benchmark stream processor with stateful computations, exactly-once semantics, event-time processing. Fastest/most stable fault recovery in independent benchmarks. |
 | **[RisingWave](https://github.com/risingwavelabs/risingwave)** | [![GitHub Repo stars](https://img.shields.io/github/stars/risingwavelabs/risingwave?style=social)](https://github.com/risingwavelabs/risingwave/stargazers) | Apache-2.0 | Distributed streaming database (Rust) with PostgreSQL wire compatibility. State in S3, stateless compute nodes, native CDC, Iceberg integration. |
@@ -43,7 +43,7 @@ The **Real-Time Stream Processing** market is estimated at **$25-30B (2025)** sp
 | **[Timeplus Proton](https://github.com/timeplus-io/proton)** | [![GitHub Repo stars](https://img.shields.io/github/stars/timeplus-io/proton?style=social)](https://github.com/timeplus-io/proton/stargazers) | Apache-2.0 | Single-binary streaming SQL engine with columnar analytics. Scale-out requires Timeplus Enterprise. |
 | **[ksqlDB](https://github.com/confluentinc/ksql)** | [![GitHub Repo stars](https://img.shields.io/github/stars/confluentinc/ksql?style=social)](https://github.com/confluentinc/ksql/stargazers) | Confluent Community License | Streaming SQL on Kafka. Purpose-built for Kafka stream processing; license not OSI-approved (may matter for commercial redistribution). |
 
-> **Sorting**: By GitHub stars (descending). Star badges link to each repo's stargazers page.
+> **Sorting**: By GitHub_Stars (descending). Stars_Badges link to each repo's stargazers page.
 
 ### Additional Strong Open-Source Options
 
