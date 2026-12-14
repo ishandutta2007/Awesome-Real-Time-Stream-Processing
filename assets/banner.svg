@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+  <defs>
+    <!-- Gradient for background -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="50%" style="stop-color:#161b22"/>
+      <stop offset="100%" style="stop-color:#0d1117"/>
+    </linearGradient>
+    
+    <!-- Gradient for title text -->
+    <linearGradient id="titleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#58a6ff"/>
+      <stop offset="50%" style="stop-color:#a371f7"/>
+      <stop offset="100%" style="stop-color:#f78166"/>
+    </linearGradient>
+    
+    <!-- Gradient for subtitle -->
+    <linearGradient id="subtitleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#8b949e"/>
+      <stop offset="100%" style="stop-color:#6e7681"/>
+    </linearGradient>
+    
+    <!-- Animated flowing particles -->
+    <radialGradient id="particleGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#58a6ff;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#58a6ff;stop-opacity:0"/>
+    </radialGradient>
+    
+    <!-- Stream path for animated flow -->
+    <path id="streamPath1" d="M 50 150 Q 300 100 550 150 Q 800 200 1050 150" fill="none"/>
+    <path id="streamPath2" d="M 50 180 Q 300 230 550 180 Q 800 130 1050 180" fill="none"/>
+    <path id="streamPath3" d="M 50 120 Q 300 170 550 120 Q 800 70 1050 120" fill="none"/>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="300" fill="url(#bgGradient)"/>
+  
+  <!-- Subtle grid pattern -->
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#21262d" stroke-width="0.5"/>
+  </pattern>
+  <rect width="1200" height="300" fill="url(#grid)"/>
+  
+  <!-- Animated flowing stream particles -->
+  <g opacity="0.6">
+    <!-- Stream 1 particles -->
+    <circle r="3" fill="url(#particleGlow)">
+      <animateMotion dur="8s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#streamPath1"/>
+      </animateMotion>
+    </circle>
+    <circle r="2" fill="url(#particleGlow)">
+      <animateMotion dur="8s" repeatCount="indefinite" rotate="auto" begin="2s">
+        <mpath href="#streamPath1"/>
+      </animateMotion>
+    </circle>
+    <circle r="2.5" fill="url(#particleGlow)">
+      <animateMotion dur="8s" repeatCount="indefinite" rotate="auto" begin="4s">
+        <mpath href="#streamPath1"/>
+      </animateMotion>
+    </circle>
+    <circle r="1.5" fill="url(#particleGlow)">
+      <animateMotion dur="8s" repeatCount="indefinite" rotate="auto" begin="6s">
+        <mpath href="#streamPath1"/>
+      </animateMotion>
+    </circle>
+    
+    <!-- Stream 2 particles -->
+    <circle r="2" fill="#a371f7" opacity="0.7">
+      <animateMotion dur="10s" repeatCount="indefinite" rotate="auto" begin="1s">
+        <mpath href="#streamPath2"/>
+      </animateMotion>
+    </circle>
+    <circle r="3" fill="#a371f7" opacity="0.7">
+      <animateMotion dur="10s" repeatCount="indefinite" rotate="auto" begin="3s">
+        <mpath href="#streamPath2"/>
+      </animateMotion>
+    </circle>
+    <circle r="1.5" fill="#a371f7" opacity="0.7">
+      <animateMotion dur="10s" repeatCount="indefinite" rotate="auto" begin="5s">
+        <mpath href="#streamPath2"/>
+      </animateMotion>
+    </circle>
+    <circle r="2" fill="#a371f7" opacity="0.7">
+      <animateMotion dur="10s" repeatCount="indefinite" rotate="auto" begin="7s">
+        <mpath href="#streamPath2"/>
+      </animateMotion>
+    </circle>
+    
+    <!-- Stream 3 particles -->
+    <circle r="2.5" fill="#f78166" opacity="0.6">
+      <animateMotion dur="12s" repeatCount="indefinite" rotate="auto" begin="0.5s">
+        <mpath href="#streamPath3"/>
+      </animateMotion>
+    </circle>
+    <circle r="2" fill="#f78166" opacity="0.6">
+      <animateMotion dur="12s" repeatCount="indefinite" rotate="auto" begin="2.5s">
+        <mpath href="#streamPath3"/>
+      </animateMotion>
+    </circle>
+    <circle r="3" fill="#f78166" opacity="0.6">
+      <animateMotion dur="12s" repeatCount="indefinite" rotate="auto" begin="4.5s">
+        <mpath href="#streamPath3"/>
+      </animateMotion>
+    </circle>
+    <circle r="1.5" fill="#f78166" opacity="0.6">
+      <animateMotion dur="12s" repeatCount="indefinite" rotate="auto" begin="6.5s">
+        <mpath href="#streamPath3"/>
+      </animateMotion>
+    </circle>
+  </g>
+  
+  <!-- Floating data cards (animated) -->
+  <g opacity="0.3">
+    <rect x="100" y="50" width="120" height="60" rx="8" fill="#21262d" stroke="#30363d">
+      <animate attributeName="y" values="50;45;50" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.4;0.3" dur="3s" repeatCount="indefinite"/>
+    </rect>
+    <text x="160" y="82" text-anchor="middle" font-family="monospace" font-size="10" fill="#58a6ff" opacity="0.5">STREAM</text>
+    <text x="160" y="96" text-anchor="middle" font-family="monospace" font-size="10" fill="#58a6ff" opacity="0.5">PROCESS</text>
+    
+    <rect x="550" y="30" width="100" height="50" rx="8" fill="#21262d" stroke="#30363d">
+      <animate attributeName="y" values="30;25;30" dur="4s" repeatCount="indefinite" begin="1s"/>
+      <animate attributeName="opacity" values="0.3;0.4;0.3" dur="4s" repeatCount="indefinite" begin="1s"/>
+    </rect>
+    <text x="600" y="58" text-anchor="middle" font-family="monospace" font-size="10" fill="#a371f7" opacity="0.5">SQL</text>
+    
+    <rect x="950" y="60" width="130" height="55" rx="8" fill="#21262d" stroke="#30363d">
+      <animate attributeName="y" values="60;55;60" dur="3.5s" repeatCount="indefinite" begin="0.5s"/>
+      <animate attributeName="opacity" values="0.3;0.4;0.3" dur="3.5s" repeatCount="indefinite" begin="0.5s"/>
+    </rect>
+    <text x="1015" y="88" text-anchor="middle" font-family="monospace" font-size="10" fill="#f78166" opacity="0.5">REAL-TIME</text>
+    <text x="1015" y="102" text-anchor="middle" font-family="monospace" font-size="10" fill="#f78166" opacity="0.5">ANALYTICS</text>
+  </g>
+  
+  <!-- Title - always in foreground -->
+  <text x="600" y="160" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="48" font-weight="700" fill="url(#titleGradient)" letter-spacing="-0.5px">
+    Awesome Real-Time Stream Processing
+  </text>
+  
+  <!-- Subtitle - always in foreground -->
+  <text x="600" y="210" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="400" fill="url(#subtitleGradient)">
+    Curated SaaS &amp; Open-Source • Continuous Queries • Stream SQL • Materialized Views
+  </text>
+  
+  <!-- Bottom accent line -->
+  <line x1="400" y1="230" x2="800" y2="230" stroke="url(#titleGradient)" stroke-width="2" opacity="0.5">
+    <animate attributeName="stroke-width" values="2;4;2" dur="2s" repeatCount="indefinite"/>
+  </line>
+</svg>

@@ -1,173 +1,117 @@
 # Awesome-Real-Time-Stream-Processing
 
-## Top Real-Time Stream Processing Ecosystem
-
-
-
-**Curated List of SaaS Products & Open-Source GitHub Projects**  
-
-*Focused on Continuous Query Engines, Stream Processors & Real-Time SQL*  
-
-**Last updated: March 2026**
-
-
-
-This repository tracks notable **SaaS platforms** and **open-source projects** for **Real-Time Stream Processing**. These tools process unbounded data as it arrives—maintaining materialized views, running continuous aggregations, and routing events with sub-second latency—instead of waiting for batch windows to close.
-
-
-
-**Examples** include Confluent Cloud (Flink), Redpanda, Materialize, RisingWave, Estuary Flow, Tinybird, Quix, Apache Flink, Kafka Streams, and their open-source equivalents (the category leaders and notable projects).
-
-
-
-**Open-source emphasis**: This category has a **strong open-source foundation**, though the tools serve different architectural roles. **Apache Flink** is the benchmark stream processor with the fastest and most stable failure recovery in independent benchmarking . **RisingWave** is a Postgres-compatible streaming database that keeps state on S3 and scales out as a distributed cluster . **Kafka Streams** is a library that runs inside your JVM without a cluster . **Arroyo** is a lightweight Rust engine (now Cloudflare-owned) for SQL pipelines . The gap versus SaaS is operational simplicity—managed Flink on Confluent, Redpanda Serverless, and Estuary Flow remove cluster management, while open-source Flink requires a dedicated team.
-
-
-
-Contributions welcome! Open a PR to add/update entries. Keep descriptions factual and link to official sites.
-
-
-
-## Table of Contents
-
-- [SaaS/Hosted Platforms](#saas-hosted-platforms)
-
-- [Open-Source GitHub Projects](#open-source-github-projects)
-
-- [How to Contribute](#how-to-contribute)
-
-- [Disclaimer](#disclaimer)
-
-
-
-## SaaS/Hosted Platforms
-
-
-
-- **[Confluent Cloud for Apache Flink](https://docs.confluent.io/cloud/current/flink/concepts/flink-billing.html)**  
-
-  Serverless Flink SQL with **per-CFU-minute billing** ($0.0035/CFU-minute, ~$0.21/CFU-hour). Each statement has a 1 CFU-minute minimum; the compute pool scales elastically, and `MAX_CFU` caps spending. No Flink-specific networking fees for reading/writing Kafka, though standard Kafka networking rates apply . The most mature managed Flink offering, backed by the creators of Kafka.
-
-
-
-- **[Redpanda Serverless](https://www.redpanda.com/blog/new-redpanda-serverless)**  
-
-  Kafka-compatible streaming with **no JVM, no ZooKeeper, no KRaft**. Serverless tier offers 100 MB/s ingress, 300 MB/s egress, 5,000 partitions, and unlimited storage at $0.10/cluster-hour + $0.045/GB ingress + $0.04/GB egress. Claims ~46% more cost-efficient than Confluent Cloud Standard and ~58% more than Amazon MSK Serverless for a representative workload . Includes built-in Schema Registry and Redpanda Connect (CDC/streaming integrations) .
-
-
-
-- **[Estuary Flow](https://estuary.dev/)**  
-
-  Real-time streaming ETL and CDC platform with a built-in millisecond broker. Pricing: $0.50/GB data moved + $100/month per active connector after allowance. Free Forever plan: 10 GB/month and 2 active connector instances . Positioned for teams that want managed pipelines without assembling Kafka + Flink + connectors separately.
-
-
-
-- **[Materialize Cloud](https://materialize.com/)**  
-
-  Managed streaming database with incremental materialized views based on Timely and Differential Dataflow. Strong consistency guarantees and PostgreSQL wire compatibility. Self-managed Community edition is BSL 1.1 with a 24 GiB memory / 48 GiB disk cap; Cloud and Enterprise are quote-based .
-
-
-
-- **[Tinybird](https://www.tinybird.co/)**  
-
-  Managed real-time analytics API platform built on ClickHouse; ingest streams, write SQL, and publish endpoints. Not a general-purpose stream processor—focused on analytical APIs over event data.
-
-
-
-- **[Quix](https://quix.io/)**  
-
-  Managed stream processing platform for Python developers, built on Kafka and Flink concepts with a developer-friendly UI. Positioned for teams that want streaming without deep JVM/Flink expertise.
-
-
-
-## Open-Source GitHub Projects
-
-
-
-- **[Apache Flink](https://github.com/apache/flink)**  
-
-  The benchmark open-source stream processor (Apache-2.0) with stateful computations, exactly-once semantics, and event-time processing. Independent fault-recovery benchmarking found Flink **fastest and most stable under failures** compared to Kafka Streams and Spark Structured Streaming . Supports per-event processing, timers, side outputs for late data, and two-phase-commit Kafka sinks for exactly-once delivery . **Operational cost**: requires a dedicated cluster and significant expertise.
-
-
-
-- **[RisingWave](https://github.com/risingwavelabs/risingwave)**  
-
-  Distributed streaming database (Apache-2.0, Rust) with **PostgreSQL wire compatibility**. State, tables, and materialized views live in object storage (S3) with a local cache; compute nodes are stateless, so scaling and recovery don't require moving state between machines. Native PostgreSQL/MySQL CDC, Iceberg integration, and a PostgreSQL dialect . The closest open-source alternative to Materialize for SQL-first streaming.
-
-
-
-- **[Kafka Streams](https://kafka.apache.org/documentation/streams/)**  
-
-  Client library (not a cluster) for building streaming applications directly on Kafka. Runs inside your JVM app; no separate processing cluster. `exactly_once_v2` is the recommended setting since Kafka 2.5 . **Trade-off**: scaling is tied to partition count, and sources/sinks are Kafka-only. Benchmarking showed performance instability after failures due to repartitioning strategy .
-
-
-
-- **[Arroyo](https://github.com/ArroyoSystems/arroyo)**  
-
-  Rust-native stream processing engine (Apache-2.0 / MIT) built on Apache Arrow and DataFusion, with SQL pipelines and a single-binary deployment. Acquired by Cloudflare in April 2025 and now powers SQL transformations in Cloudflare Pipelines. Latest tagged release is v0.15 (December 2025); commits continue but releases have slowed . Lightweight alternative to Flink for simpler SQL pipelines.
-
-
-
-- **[Apache Spark Structured Streaming](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html)**  
-
-  Micro-batch streaming on the Spark SQL engine. Latency floor ~100ms in micro-batch; Real-time Mode (stateless only) reached 63ms p50 in a laptop benchmark . Fault recovery is suitable but with higher event latency than Flink . **Best when you already run Spark** and can reuse DataFrame code and clusters.
-
-
-
-### Additional Strong Open-Source Options
-
-
-
-- **ksqlDB** — Streaming SQL on Kafka (Confluent Community License, not OSI-approved). Purpose-built for Kafka stream processing; license may matter for commercial redistribution.
-
-- **Apache Beam** — Unified batch/streaming programming model portable across runners (Flink, Spark, Dataflow). A portability layer, not an engine itself.
-
-- **Timeplus Proton** — Single-binary streaming SQL engine (Apache-2.0) with columnar analytics. Scale-out requires Timeplus Enterprise .
-
-
-
-**Frameworks for building custom systems**: For **sub-second stateful processing with complex event-time logic**, **Apache Flink** is the strongest open-source choice, backed by independent fault-recovery benchmarks . For **SQL-first streaming with materialized views and PostgreSQL compatibility**, **RisingWave** offers distributed scale-out with S3-backed state . For **Kafka-to-Kafka microservices without a processing cluster**, **Kafka Streams** is the lowest-operational-overhead option . For **lightweight SQL pipelines**, **Arroyo** provides a single-binary Rust engine . For **managed operations without cluster ownership**, **Confluent Cloud Flink** or **Redpanda Serverless** abstract the infrastructure at per-minute or per-GB cost .
-
-
-
-## How to Contribute
-
-
-
-1. Fork the repo.
-
-2. Add/edit entries in `README.md` (follow existing format).
-
-3. Include: name, link, 1–2 sentence description, and whether it's SaaS or open-source.
-
-4. Submit PR with a short explanation.
-
-
-
-Star the repo if you find it useful!
-
-
-
-## Disclaimer
-
-
-
-- This is a **community-curated** list — not exhaustive and not an endorsement.
-
-- **Stream processors vs. streaming databases**: Flink, Kafka Streams, Arroyo, and Spark are **processors**—they transform streams and write to sinks; you query results elsewhere. RisingWave and Materialize are **databases**—they maintain materialized views you query directly with SQL . These solve different problems.
-
-- **Fault tolerance is not equal**: Flink showed the fastest and most stable recovery in independent benchmarking; Kafka Streams showed instability due to repartitioning; Spark had higher latency but suitable stability . Evaluate against your recovery time and consistency requirements.
-
-- **Licensing varies**: RisingWave, Flink, Arroyo, and Spark are Apache-2.0. Materialize is BSL 1.1 (converts to Apache-2.0 after four years) with a resource-capped Community edition . ksqlDB uses the Confluent Community License. Verify compatibility before embedding.
-
-- **Managed pricing units differ**: Confluent bills per CFU-minute ; Redpanda bills per cluster-hour + GB ingress/egress ; Estuary bills per GB moved + per active connector . The cheapest option depends on your statement complexity, data volume, and connector count.
-
-
+![Banner](assets/banner.svg)
+
+<p align="center">
+  <a href="https://github.com/ishandutta2007/Awesome-Awesome-Awesome"><img src="https://img.shields.io/badge/Awesome-✔-blueviolet?style=flat-square&logo=github" alt="Awesome"/></a>
+  <a href="https://discord.gg/jc4xtF58Ve"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
+  <img src="https://img.shields.io/badge/Stream%20Processing-Real--Time-58a6ff?style=flat-square&logo=apachekafka&logoColor=white" alt="Stream Processing"/>
+  <img src="https://img.shields.io/badge/SaaS%20%26%20Open%20Source-Curated-a371f7?style=flat-square&logo=github&logoColor=white" alt="SaaS & Open Source"/>
+  <img src="https://img.shields.io/badge/License-MIT-f78166?style=flat-square" alt="License"/>
+  <a href="https://github.com/ishandutta2007"><img alt="GitHub followers" src="https://img.shields.io/github/followers/ishandutta2007?label=Follow&style=flat-square" /></a>
+</p>
+
+## 🎯 Sector Overview & Market Dynamics
+
+The **Real-Time Stream Processing** market is estimated at **$25-30B (2025)** spanning managed services, streaming databases, and open-source engines. The sector is **moderately concentrated** at the enterprise tier (Confluent, Databricks, Snowflake dominate managed Flink/Spark) but **highly fragmented** in the open-source/streaming-database layer where RisingWave, Materialize, Arroyo, and Timeplus compete on SQL ergonomics, storage architecture, and operational simplicity. No single winner-take-all dynamic exists—workload diversity (ETL vs. analytics vs. serving) sustains multiple viable categories.
 
 ---
 
+## 📊 SaaS/Hosted Platforms
 
+| Platform | Pricing (Specific) | Free Tier Limits | Company Size (Revenue/Valuation) | Type |
+|----------|-------------------|------------------|----------------------------------|------|
+| **[Confluent Cloud for Apache Flink](https://docs.confluent.io/cloud/current/flink/concepts/flink-billing.html)** | $0.0035/CFU-minute (~$0.21/CFU-hour); 1 CFU-min minimum per statement; elastic compute pool scaling | 30-day free trial with $400 credit; no permanent free tier | **~$960M ARR (2024) / ~$8.5B market cap** (NASDAQ: CFLT) | ☁️ Managed Flink |
+| **[Redpanda Serverless](https://www.redpanda.com/blog/new-redpanda-serverless)** | $0.10/cluster-hour + $0.045/GB ingress + $0.04/GB egress; 100 MB/s write, 300 MB/s read, 5K partitions | Community Edition: free ≤50 CPU cores/corporate entity; Serverless: 30-day trial only | **~$1.3B valuation** (Series D 2024) / ~$50-100M ARR | ☁️ Kafka-compatible |
+| **[Materialize Cloud](https://materialize.com/materialize-pricing/)** | $1.50/Compute Credit/hr (M.1-small = 6 credits = $9/hr); Storage $0.00004110/GB/hr; Network $0.12/GB | Self-managed Community (BSL 1.1): 24 GiB RAM / 48 GiB disk cap; Cloud: 30-day trial | **~$400M valuation** / ~$20-30M ARR | ☁️ Streaming Database |
+| **[Tinybird](https://www.tinybird.co/pricing)** | Developer: $49/mo (0.5 vCPU, 25 GB); SaaS: Custom (up to 32 vCPU); Enterprise: Custom (dedicated) | Free: 0.25 vCPU, 10 GB storage, 1K req/day, shared infra | **~$300M valuation** / ~$10-20M ARR | ☁️ Real-time Analytics API |
+| **[Estuary Flow](https://estuary.dev/pricing/)** | $0.50/GB data moved + $100/mo per connector instance ($50 after 6th) | **Free Forever**: 10 GB/mo + 2 connector instances indefinitely; Cloud trial: 30 days full access | **~$200-300M valuation** / ~$10-20M ARR | ☁️ Streaming ETL/CDC |
+| **[Quix](https://quix.io/)** | Custom/Enterprise only (book demo); no public pricing | No permanent free tier; **quixSTREAMS** (open-source Python library) available | **~$100-200M valuation** / ~$5-10M ARR | ☁️ Python Stream Processing |
 
-**Made for data engineers, platform teams, and architects evaluating real-time stream processing infrastructure.**  
+> **Sorting**: By company valuation/revenue (descending). Confluent dominates as the only public company; Redpanda leads the private unicorns.
 
-Let's make stream processing choices more open, benchmark-driven, and honestly scoped.
+---
+
+## 🌟 Open-Source GitHub Projects
+
+| Project | ⭐ Stars | License | Description |
+|---------|---------|---------|-------------|
+| **[Apache Flink](https://github.com/apache/flink)** | [![GitHub Repo stars](https://img.shields.io/github/stars/apache/flink?style=social)](https://github.com/apache/flink/stargazers) | Apache-2.0 | Benchmark stream processor with stateful computations, exactly-once semantics, event-time processing. Fastest/most stable fault recovery in independent benchmarks. |
+| **[RisingWave](https://github.com/risingwavelabs/risingwave)** | [![GitHub Repo stars](https://img.shields.io/github/stars/risingwavelabs/risingwave?style=social)](https://github.com/risingwavelabs/risingwave/stargazers) | Apache-2.0 | Distributed streaming database (Rust) with PostgreSQL wire compatibility. State in S3, stateless compute nodes, native CDC, Iceberg integration. |
+| **[Apache Beam](https://github.com/apache/beam)** | [![GitHub Repo stars](https://img.shields.io/github/stars/apache/beam?style=social)](https://github.com/apache/beam/stargazers) | Apache-2.0 | Unified batch/streaming programming model portable across runners (Flink, Spark, Dataflow). Portability layer, not an engine itself. |
+| **[Arroyo](https://github.com/ArroyoSystems/arroyo)** | [![GitHub Repo stars](https://img.shields.io/github/stars/ArroyoSystems/arroyo?style=social)](https://github.com/ArroyoSystems/arroyo/stargazers) | Apache-2.0 / MIT | Rust-native engine on Apache Arrow/DataFusion with SQL pipelines, single-binary deployment. Cloudflare-acquired (2025), powers Cloudflare Pipelines. |
+| **[Timeplus Proton](https://github.com/timeplus-io/proton)** | [![GitHub Repo stars](https://img.shields.io/github/stars/timeplus-io/proton?style=social)](https://github.com/timeplus-io/proton/stargazers) | Apache-2.0 | Single-binary streaming SQL engine with columnar analytics. Scale-out requires Timeplus Enterprise. |
+| **[ksqlDB](https://github.com/confluentinc/ksql)** | [![GitHub Repo stars](https://img.shields.io/github/stars/confluentinc/ksql?style=social)](https://github.com/confluentinc/ksql/stargazers) | Confluent Community License | Streaming SQL on Kafka. Purpose-built for Kafka stream processing; license not OSI-approved (may matter for commercial redistribution). |
+
+> **Sorting**: By GitHub stars (descending). Star badges link to each repo's stargazers page.
+
+### Additional Strong Open-Source Options
+
+- **Apache Spark Structured Streaming** — Micro-batch streaming on Spark SQL engine. Latency floor ~100ms; Real-time Mode (stateless) reached 63ms p50. Best when you already run Spark.
+- **Apache Kafka Streams** — Client library (not a cluster) for Kafka-native streaming apps. Runs inside your JVM; `exactly_once_v2` recommended since Kafka 2.5. Scaling tied to partition count.
+- **Feldera** — Incremental computation engine (Rust) for streaming SQL with strong consistency. Early-stage, research-backed.
+- **DataFusion / Apache Arrow** — Query engine foundations used by Arroyo, RisingWave, InfluxDB IOx. Not a stream processor alone but critical ecosystem piece.
+
+---
+
+## 🧭 Framework Selection Guide
+
+| If you need... | Best Choice |
+|----------------|-------------|
+| **Sub-second stateful processing with complex event-time logic** | **Apache Flink** — strongest open-source choice, backed by independent fault-recovery benchmarks |
+| **SQL-first streaming with materialized views & PostgreSQL compatibility** | **RisingWave** — distributed scale-out with S3-backed state |
+| **Kafka-to-Kafka microservices without a processing cluster** | **Kafka Streams** — lowest operational overhead |
+| **Lightweight SQL pipelines, single-binary deployment** | **Arroyo** — Rust engine, Cloudflare-backed |
+| **Managed operations without cluster ownership** | **Confluent Cloud Flink** or **Redpanda Serverless** — abstract infrastructure at per-minute or per-GB cost |
+| **Real-time analytical APIs over event data** | **Tinybird** — managed ClickHouse, SQL → REST endpoints |
+| **Streaming ETL/CDC with managed connectors** | **Estuary Flow** — millisecond broker, 200+ connectors |
+| **Portable batch+stream pipelines across runners** | **Apache Beam** — write once, run on Flink/Spark/Dataflow |
+
+---
+
+## 🤝 How to Contribute
+
+1. **Fork** the repo
+2. **Add/edit entries** in `README.md` (follow existing format)
+3. **Include**: name, link, 1–2 sentence description, SaaS or open-source, pricing/free tier specifics
+4. **Submit PR** with a short explanation
+
+⭐ **Star the repo** if you find it useful!
+
+---
+
+## ⚠️ Disclaimer
+
+- This is a **community-curated** list — not exhaustive and not an endorsement.
+- **Stream processors vs. streaming databases**: Flink, Kafka Streams, Arroyo, Spark are **processors**—they transform streams and write to sinks; you query results elsewhere. RisingWave, Materialize, Tinybird are **databases**—they maintain materialized views you query directly with SQL. These solve different problems.
+- **Fault tolerance is not equal**: Flink showed fastest/most stable recovery in independent benchmarking; Kafka Streams showed instability due to repartitioning; Spark had higher latency but suitable stability. Evaluate against your recovery time and consistency requirements.
+- **Licensing varies**: RisingWave, Flink, Arroyo, Spark, Beam, Proton are Apache-2.0. Materialize is BSL 1.1 (converts to Apache-2.0 after 4 years) with resource-capped Community edition. ksqlDB uses Confluent Community License. Verify compatibility before embedding.
+- **Managed pricing units differ**: Confluent bills per CFU-minute; Redpanda bills per cluster-hour + GB ingress/egress; Estuary bills per GB moved + per active connector; Materialize bills per Compute Credit/hr; Tinybird bills per vCPU-second + storage. The cheapest option depends on your statement complexity, data volume, and connector count.
+
+---
+
+## 📈 Star History
+
+[![Star History Chart](https://star-history.dera.page/svg?repos=ishandutta2007/Awesome-Real-Time-Stream-Processing&type=date&legend=top-left)](https://star-history.dera.page/#ishandutta2007/Awesome-Real-Time-Stream-Processing&type=date&legend=top-left)
+[![Star History Chart](https://www.star-history.com/svg?repos=ishandutta2007/Awesome-Real-Time-Stream-Processing&type=date&legend=top-left)](https://www.star-history.com/#ishandutta2007/Awesome-Real-Time-Stream-Processing&type=date&legend=top-left)
+
+---
+
+## ❤️ Support
+
+Thank you for using **Awesome-Real-Time-Stream-Processing**! 🙏
+
+If this list helped you evaluate stream processing infrastructure, please consider:
+
+- ⭐ **Starring** this repository
+- 🍴 **Forking** and contributing improvements
+- 📢 **Sharing** with your team and network
+- ☕ **Buying a coffee** via [GitHub Sponsors](https://github.com/sponsors/ishandutta2007)
+
+Your support keeps this list curated, current, and honest. Let's make stream processing choices more open, benchmark-driven, and honestly scoped—together.
+
+---
+
+<div align="center">
+  <strong>Made for data engineers, platform teams, and architects evaluating real-time stream processing infrastructure.</strong>
+</div>
